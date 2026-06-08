@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Investment Research Agent: Tools and Workflows | QVeris</title>
+<meta name="description" content="Discover how AI investment research agents analyze SEC filings, earnings calls, financial news and market data. See how QVeris powers modern workflows.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qveris.ai/ai-investment-research-agent">
+
+<meta property="og:title" content="AI Investment Research Agent: Tools and Workflows | QVeris">
+<meta property="og:description" content="Learn how investment research agents collect filings, earnings calls, financial news, and market data through modern tool infrastructure.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://qveris.ai/ai-investment-research-agent">
+<meta property="og:image" content="https://qveris.ai/ai-investment-research-agent/image/investment-research-workflow.png">
+<meta property="og:site_name" content="QVeris">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Investment Research Agent: Tools and Workflows | QVeris">
+<meta name="twitter:description" content="A practical guide to AI investment research workflows, tools, infrastructure, and limitations.">
+<meta name="twitter:image" content="https://qveris.ai/ai-investment-research-agent/image/investment-research-workflow.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI Investment Research Agent",
+  "description": "Discover how AI investment research agents analyze SEC filings, earnings calls, financial news and market data. See how QVeris powers modern workflows.",
+  "author": {
+    "@type": "Organization",
+    "name": "QVeris"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QVeris AI, LLC",
+    "url": "https://qveris.ai"
+  },
+  "datePublished": "2026-06-08",
+  "dateModified": "2026-06-08",
+  "mainEntityOfPage": "https://qveris.ai/ai-investment-research-agent",
+  "image": "https://qveris.ai/ai-investment-research-agent/image/investment-research-workflow.png"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://qveris.ai/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Investment Research",
+      "item": "https://qveris.ai/ai-investment-research-agent"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an AI investment research agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An AI investment research agent is software that coordinates models, data sources, and research tools to collect evidence, analyze companies, summarize disclosures, monitor events, and produce structured research outputs for human review."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can AI analyze SEC filings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. AI can retrieve and analyze 10-K, 10-Q, and 8-K filings, extract risks and metrics, compare reporting periods, and summarize changes. Reliable systems preserve citations and require human verification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can AI summarize earnings calls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. An agent can segment transcripts, identify management guidance, summarize analyst questions, compare language with prior calls, and link claims to transcript evidence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are AI investment research agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Accuracy depends on data quality, tool selection, prompt design, validation, and human oversight. Agents are strongest when they retrieve primary evidence, use deterministic calculations, cite sources, and expose uncertainty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can AI monitor financial news?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Agents can monitor company news, industry developments, market events, and unusual changes, then rank alerts by relevance and attach the supporting sources."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What data sources do investment research agents use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common sources include SEC filings, earnings transcripts, company reports, financial news, market prices, fundamentals, macroeconomic data, competitor information, and internal research documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of AI investment research?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Limitations include incomplete data, stale information, hallucinations, licensing constraints, weak citations, model bias, and difficulty interpreting genuinely novel events. Human review remains essential."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does QVeris support investment research workflows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QVeris provides a capability routing and tool discovery layer. Agents can discover relevant capabilities, inspect schemas and provider metadata, and call selected tools through MCP, REST API, Python SDK, or CLI."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg-deep: #06080f;
+    --bg-primary: #0a0e17;
+    --bg-card: rgba(15, 20, 35, 0.72);
+    --bg-card-hover: rgba(20, 27, 45, 0.82);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --text: #e8ecf2;
+    --muted: #a3aec1;
+    --dim: #66748a;
+    --blue: #38b6ff;
+    --cyan: #22d3ee;
+    --green: #34d399;
+    --violet: #a78bfa;
+    --max: 1180px;
+    --article: 810px;
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text);
+    line-height: 1.72;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(56,182,255,0.16), transparent 35%),
+      radial-gradient(circle at 90% 20%, rgba(167,139,250,0.07), transparent 24%),
+      linear-gradient(180deg, #06080f, #0a0e17 48%, #06080f);
+  }
+  .grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, #000, transparent 74%);
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { color: #fff; }
+  p, li { color: var(--muted); }
+  h1, h2, h3 { color: var(--text); line-height: 1.14; letter-spacing: 0; }
+  h1 { font-size: clamp(2.6rem, 6.5vw, 5.25rem); font-weight: 780; }
+  h2 { margin: 72px 0 20px; font-size: clamp(1.75rem, 3.2vw, 2.55rem); }
+  h3 { margin: 30px 0 12px; font-size: 1.18rem; }
+
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    background: rgba(6,8,15,.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .header-inner {
+    max-width: var(--max);
+    margin: auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 780; }
+  .logo-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--blue), #7c3aed);
+  }
+  .nav { display: flex; align-items: center; gap: 21px; list-style: none; }
+  .nav a { color: var(--muted); font-size: .86rem; font-weight: 650; }
+  .nav a:hover { color: #fff; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 21px;
+    border-radius: 8px;
+    font-size: .88rem;
+    font-weight: 750;
+  }
+  .btn-primary { color: #fff; background: linear-gradient(135deg, var(--blue), #2b8fd9); box-shadow: 0 4px 20px rgba(56,182,255,.25); }
+  .btn-secondary { color: #fff; border: 1px solid var(--border); background: rgba(255,255,255,.05); }
+
+  .hero { min-height: min(900px, 92vh); padding: 144px 24px 74px; display: flex; align-items: center; text-align: center; }
+  .hero-inner { width: 100%; max-width: 980px; margin: auto; }
+  .badge {
+    display: inline-flex;
+    margin-bottom: 22px;
+    padding: 7px 15px;
+    border: 1px solid rgba(56,182,255,.22);
+    border-radius: 999px;
+    background: rgba(56,182,255,.08);
+    color: var(--cyan);
+    font-size: .8rem;
+    font-weight: 750;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--blue), var(--cyan), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-copy { max-width: 760px; margin: 22px auto 28px; font-size: 1.14rem; }
+  .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 42px; }
+  .hero-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0,0,0,.3);
+  }
+
+  .layout {
+    max-width: var(--max);
+    margin: auto;
+    padding: 0 24px 90px;
+    display: grid;
+    grid-template-columns: minmax(0, var(--article)) 270px;
+    gap: 66px;
+    justify-content: center;
+    align-items: start;
+  }
+  article { min-width: 0; }
+  article > p { margin-bottom: 20px; }
+  article ul { margin: 0 0 22px 22px; }
+  article li { margin-bottom: 8px; }
+  .lead { font-size: 1.08rem; }
+  .toc {
+    position: sticky;
+    top: 94px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+  }
+  .toc strong { display: block; margin-bottom: 13px; }
+  .toc ul { list-style: none; display: grid; gap: 8px; }
+  .toc a { color: var(--muted); font-size: .82rem; }
+  .toc a:hover { color: var(--cyan); }
+
+  .feature-grid, .use-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 26px 0;
+  }
+  .card {
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+  }
+  .card:hover { background: var(--bg-card-hover); border-color: rgba(56,182,255,.2); }
+  .card h3 { margin-top: 0; }
+  .card p { font-size: .91rem; }
+
+  .diagram {
+    margin: 30px 0;
+  }
+  .diagram img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #0a0e17;
+  }
+  .diagram figcaption { margin-top: 9px; color: var(--dim); font-size: .8rem; text-align: center; }
+
+  .workflow-list {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .workflow-item {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+  }
+  .number {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(56,182,255,.14);
+    color: var(--cyan);
+    font-weight: 800;
+  }
+  .workflow-item strong { display: block; margin-bottom: 4px; }
+
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 26px 0;
+  }
+  .comparison-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+  }
+  .comparison-card strong { display: block; margin-bottom: 7px; font-size: 1.02rem; }
+  .comparison-card p { font-size: .9rem; }
+  .comparison-card.qveris { border-color: rgba(56,182,255,.34); background: linear-gradient(135deg, rgba(56,182,255,.09), rgba(167,139,250,.04)), var(--bg-card); }
+
+  .callout {
+    margin: 26px 0;
+    padding: 20px;
+    border-left: 3px solid var(--blue);
+    background: rgba(56,182,255,.07);
+    color: var(--muted);
+  }
+  .faq { display: grid; gap: 12px; margin-top: 24px; }
+  details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+  }
+  summary { padding: 18px 20px; cursor: pointer; font-weight: 720; }
+  details p { padding: 0 20px 18px; }
+  .cta {
+    margin-top: 70px;
+    padding: 34px;
+    border: 1px solid rgba(56,182,255,.25);
+    border-radius: var(--radius);
+    background:
+      radial-gradient(circle at 88% 12%, rgba(167,139,250,.15), transparent 26%),
+      linear-gradient(135deg, rgba(56,182,255,.11), rgba(167,139,250,.05)),
+      var(--bg-card);
+  }
+  .cta h2 { margin-top: 0; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+  .footer { border-top: 1px solid var(--border-subtle); padding: 46px 0 30px; }
+  .footer-grid {
+    max-width: var(--max);
+    margin: auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+  .footer-col strong { display: block; margin-bottom: 14px; color: var(--dim); font-size: .78rem; text-transform: uppercase; }
+  .footer-col ul { list-style: none; display: grid; gap: 8px; }
+  .footer-col a { color: var(--muted); font-size: .86rem; }
+  .footer-bottom {
+    max-width: var(--max);
+    margin: 34px auto 0;
+    padding: 18px 24px 0;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    color: var(--dim);
+    font-size: .8rem;
+  }
+
+  @media (max-width: 930px) {
+    .nav { display: none; }
+    .layout { grid-template-columns: 1fr; }
+    .toc { position: static; order: -1; }
+  }
+  @media (max-width: 620px) {
+    .hero { padding-top: 116px; min-height: auto; }
+    .feature-grid, .use-grid, .comparison { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; }
+    .hero-actions, .cta-actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="https://qveris.ai/" class="logo" aria-label="QVeris home">
+      <span class="logo-mark">Q</span>
+      <span>QVeris</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav">
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#qveris">How QVeris Helps</a></li>
+        <li><a href="https://qveris.ai/docs">Docs</a></li>
+        <li><a class="btn btn-primary" href="https://qveris.ai/">Explore QVeris</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">Investment research infrastructure for AI agents</span>
+      <h1>AI Investment Research Agent</h1>
+      <p class="hero-copy">
+        Use AI agents to analyze SEC filings, earnings calls, financial news, company reports and market data faster.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://qveris.ai/">Explore QVeris</a>
+        <a class="btn btn-secondary" href="#workflow">See Investment Research Workflows</a>
+      </div>
+      <img class="hero-image" src="image/investment-research-workflow.png" alt="Investment research workflow connecting SEC filings, earnings calls, financial news, and market data to an AI agent" loading="lazy" width="1920" height="840">
+    </div>
+  </section>
+
+  <div class="layout">
+    <article>
+      <p class="lead">
+        Investment research is an evidence problem before it is a writing problem. Analysts collect regulatory filings, earnings transcripts, price history, company reports, news, competitor information, and macroeconomic context before they can form a defensible view. An <strong>AI investment research agent</strong> can coordinate that collection and analysis, but only when it has reliable access to the right tools and sources. This guide explains what these agents do, where they help, what infrastructure they require, and how QVeris can support the capability layer behind them. QVeris is not an investment application or stock-picking system. It is infrastructure that helps agents discover, inspect, and call external capabilities through a unified layer.
+      </p>
+
+      <h2 id="what-is">What Is an AI Investment Research Agent?</h2>
+      <p>
+        An AI investment research agent is a software system that coordinates language models, data sources, analytical tools, and workflow logic to support investment research. Unlike a simple chatbot, an agent can decide which capability it needs, retrieve information, inspect results, perform structured analysis, monitor changes, and produce an output for human review. The final output may be a company brief, risk summary, earnings comparison, event alert, valuation input, or research memo.
+      </p>
+      <p>
+        Traditional research is labor intensive because evidence is scattered. A single company review may require a 10-K from EDGAR, a recent 10-Q, several 8-K filings, an earnings call transcript, price and volume data, industry news, competitor disclosures, and internal notes. The analyst must reconcile identifiers, reporting periods, currencies, and source quality. Even when each source is available online, moving between them creates delays and makes repeatable analysis difficult.
+      </p>
+      <p>
+        A well-designed agent automates four parts of that process. It <strong>collects</strong> evidence from approved sources, <strong>analyzes</strong> structured and unstructured data, <strong>summarizes</strong> findings with citations, and <strong>monitors</strong> new events against defined rules. The agent does not replace investment judgment. It reduces repetitive retrieval and first-pass analysis so researchers can spend more time testing assumptions and interpreting material changes.
+      </p>
+      <p>
+        The architecture matters. A model that receives copied text can summarize it, but it cannot reliably discover missing evidence, choose between providers, verify current data, or maintain an audit trail. An effective <strong>AI financial research agent</strong> therefore needs a tool layer, permission controls, source metadata, deterministic calculations, and clear boundaries between retrieved evidence and generated interpretation.
+      </p>
+
+      <h2 id="capabilities">Core Capabilities of Investment Research Agents</h2>
+      <p>
+        Different teams prioritize different workflows, but most investment research automation relies on a common set of capabilities. These capabilities should be modular: the agent selects them when needed rather than loading every possible tool into every request.
+      </p>
+
+      <div class="feature-grid">
+        <section class="card">
+          <h3>SEC Filing Analysis</h3>
+          <p>Retrieve and analyze 10-K, 10-Q, and 8-K filings. Extract risk-factor changes, management guidance, liquidity commentary, accounting policies, and key financial metrics while retaining accession numbers and source links.</p>
+        </section>
+        <section class="card">
+          <h3>Earnings Call Analysis</h3>
+          <p>Process transcripts, separate prepared remarks from questions, identify management commentary, capture forward guidance, compare language with previous periods, and attach evidence to every conclusion.</p>
+        </section>
+        <section class="card">
+          <h3>Financial News Monitoring</h3>
+          <p>Track company announcements, industry news, regulatory developments, and market events. Rank alerts by relevance and novelty instead of forwarding every headline to the research team.</p>
+        </section>
+        <section class="card">
+          <h3>Market Monitoring</h3>
+          <p>Monitor price changes, volatility, volume, market movers, and unusual events. Combine quantitative triggers with contextual evidence before escalating an alert.</p>
+        </section>
+        <section class="card">
+          <h3>Company Research</h3>
+          <p>Aggregate filings, market data, news, company profiles, and comparable-company information into a structured research packet that can be refreshed consistently.</p>
+        </section>
+        <section class="card">
+          <h3>Competitive Intelligence</h3>
+          <p>Track competitor disclosures, product announcements, strategic investments, management changes, market positioning, and changes in risk language across a peer group.</p>
+        </section>
+      </div>
+
+      <figure class="diagram">
+        <img src="image/sec-filing-analysis.png" alt="SEC filing analysis workflow for 10-K, 10-Q, and 8-K documents" loading="lazy" width="1920" height="840">
+        <figcaption>SEC filing analysis should preserve source evidence while extracting risks, guidance, and metrics.</figcaption>
+      </figure>
+
+      <p>
+        These capabilities become more useful when they work together. For example, an agent may detect an 8-K filing, retrieve the document, identify a debt amendment, fetch recent price movement, gather related news, and prepare an alert containing the filing excerpt and market context. That is different from asking a model to summarize one document in isolation.
+      </p>
+      <p>
+        An <strong>AI stock research agent</strong> can use the same modules for ticker-level work: retrieve a filing, compare company metrics, examine recent events, and assemble a cited research packet without treating the generated output as a recommendation.
+      </p>
+      <p>
+        Teams evaluating broader agent ecosystems can also review QVeris resources on <a href="https://qveris.ai/best-ai-agent-tools">the best AI agent tools</a> and <a href="https://qveris.ai/best-mcp-tools">the best MCP tools</a>. The purpose of those resources is not to select one universal stack, but to clarify which layer each product owns.
+      </p>
+
+      <h2 id="workflow">Investment Research Workflow</h2>
+      <p>
+        A robust research workflow separates source collection, normalization, analysis, and decision support. This separation improves reliability because each stage can be tested independently. The agent should never convert an unverified model statement directly into an investment action.
+      </p>
+
+      <figure class="diagram">
+        <img src="image/investment-research-workflow.png" alt="AI investment research workflow from data sources to investment insight" loading="lazy" width="1920" height="840">
+        <figcaption>Multiple primary and secondary sources feed an agent that produces a reviewable research output.</figcaption>
+      </figure>
+
+      <div class="workflow-list">
+        <div class="workflow-item">
+          <span class="number">1</span>
+          <div><strong>Collect primary evidence</strong><p>Retrieve SEC filings, company reports, transcripts, and other authoritative documents. Record identifiers, publication dates, reporting periods, and source URLs.</p></div>
+        </div>
+        <div class="workflow-item">
+          <span class="number">2</span>
+          <div><strong>Add market and news context</strong><p>Fetch relevant prices, volatility, fundamentals, financial news, and industry events. Normalize timestamps so the agent does not mix current and historical context.</p></div>
+        </div>
+        <div class="workflow-item">
+          <span class="number">3</span>
+          <div><strong>Analyze with deterministic and model-based methods</strong><p>Use code for calculations and validation. Use models for classification, comparison, extraction, and explanation where language understanding adds value.</p></div>
+        </div>
+        <div class="workflow-item">
+          <span class="number">4</span>
+          <div><strong>Generate a research summary</strong><p>Produce a structured output containing claims, supporting evidence, confidence, open questions, and explicit links back to the source material.</p></div>
+        </div>
+        <div class="workflow-item">
+          <span class="number">5</span>
+          <div><strong>Route decisions to people or downstream systems</strong><p>Send high-priority findings to an analyst, update a research database, or trigger a follow-up workflow. Keep investment decisions under appropriate human and compliance controls.</p></div>
+        </div>
+      </div>
+
+      <p>
+        The same architecture supports continuous monitoring. A scheduler or event source detects a new filing, transcript, or market event. The agent retrieves the source, identifies what changed, compares it with prior evidence, and creates a prioritized review item. This turns <strong>investment research automation</strong> into a repeatable process rather than a collection of isolated prompts.
+      </p>
+
+      <figure class="diagram">
+        <img src="image/earnings-analysis-workflow.png" alt="Earnings call analysis workflow for management commentary, guidance, and analyst questions" loading="lazy" width="1920" height="840">
+        <figcaption>An earnings workflow separates transcript evidence into management commentary, guidance, and analyst questions.</figcaption>
+      </figure>
+
+      <h2 id="tools">Best AI Investment Research Tools</h2>
+      <p>
+        There is no single best tool for every research team because products operate at different layers. Some deliver research search and analysis directly to users. Others provide market terminals, conversational research, or infrastructure for developers. A fair comparison begins by identifying the job the product is designed to perform.
+      </p>
+
+      <div class="comparison">
+        <div class="comparison-card">
+          <strong>AlphaSense</strong>
+          <p>A market intelligence and enterprise search product for finding and analyzing company documents, transcripts, expert content, and market information. It is oriented toward research users and organizations seeking a finished research environment.</p>
+        </div>
+        <div class="comparison-card">
+          <strong>FinChat</strong>
+          <p>An investment research platform centered on financial data, company analysis, dashboards, transcripts, and AI-assisted research. It is useful for investors who want an application experience rather than an infrastructure layer.</p>
+        </div>
+        <div class="comparison-card">
+          <strong>Perplexity</strong>
+          <p>A general AI research and answer product with web search and cited responses. It can support broad financial questions, but teams should still validate specialist data coverage, licensing, and primary evidence for professional workflows.</p>
+        </div>
+        <div class="comparison-card">
+          <strong>Bloomberg</strong>
+          <p>A professional financial information environment with extensive market data, news, analytics, messaging, and established institutional workflows. It serves a broad professional use case that extends far beyond agent tool routing.</p>
+        </div>
+        <div class="comparison-card qveris">
+          <strong>QVeris</strong>
+          <p>An infrastructure and capability routing layer for agents. QVeris helps developers discover, inspect, and call provider-backed tools through MCP, REST API, Python SDK, or CLI. It does not provide investment recommendations or replace a research terminal.</p>
+        </div>
+        <div class="comparison-card">
+          <strong>Custom stack</strong>
+          <p>A team can integrate every API, parser, database, model, and monitoring service directly. This offers maximum control but creates ongoing work around authentication, schema changes, provider selection, observability, and fallback behavior.</p>
+        </div>
+      </div>
+
+      <p>
+        Most research applications focus on the final research output: search results, dashboards, summaries, transcripts, or financial models. QVeris focuses on the infrastructure, integrations, and capability routing that can power those workflows. It is closer to a tool access layer than an analyst-facing research destination.
+      </p>
+      <p>
+        Teams comparing integration infrastructure may also find the <a href="https://qveris.ai/composio-alternatives">Composio alternatives</a> page useful. Developers looking specifically for a single interface across external tools can review the guide to a <a href="https://qveris.ai/unified-api-for-ai-tools">unified API for AI tools</a>.
+      </p>
+      <p>
+        Product scope changes over time. Before choosing a research application, review the official product information from <a href="https://www.alpha-sense.com/" target="_blank" rel="noopener noreferrer">AlphaSense</a>, <a href="https://finchat.io/" target="_blank" rel="noopener noreferrer">FinChat</a>, <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity</a>, and <a href="https://www.bloomberg.com/professional/products/bloomberg-terminal/" target="_blank" rel="noopener noreferrer">Bloomberg Professional</a>.
+      </p>
+
+      <h2 id="infrastructure">Why Investment Research Agents Need Infrastructure</h2>
+      <h3>Data Silos</h3>
+      <p>
+        Filings, transcripts, prices, fundamentals, news, and internal research often live in different systems. Each source has its own identifiers, timestamps, entitlements, and data quality assumptions. An agent needs consistent metadata and a way to combine sources without losing provenance.
+      </p>
+
+      <h3>Tool Fragmentation</h3>
+      <p>
+        A research agent may require document retrieval, PDF parsing, structured financial facts, news search, entity resolution, market data, and storage. Direct integrations force developers to maintain separate authentication, client libraries, error handling, and schemas. Fragmentation becomes more expensive as providers change or new use cases appear.
+      </p>
+
+      <h3>Workflow Complexity</h3>
+      <p>
+        Investment research is rarely a single tool call. The agent must sequence retrieval, normalization, calculation, comparison, summarization, citation, and review. It also needs branching behavior: a missing CIK may require entity resolution, while an unusual 8-K may trigger market and news context retrieval.
+      </p>
+
+      <h3>Capability Discovery</h3>
+      <p>
+        Agents should not receive thousands of tool schemas in every prompt. They need a way to discover relevant capabilities for the current task, inspect the selected contract, and execute only after required inputs are available. This reduces context pressure and creates a clearer audit trail.
+      </p>
+
+      <div class="callout">
+        Infrastructure does not make an investment conclusion correct. It makes the data and tool path more explicit, testable, replaceable, and observable.
+      </div>
+
+      <figure class="diagram">
+        <img src="image/market-monitoring-workflow.png" alt="Market monitoring workflow for price changes, volatility, news, and unusual events" loading="lazy" width="1920" height="840">
+        <figcaption>A monitoring agent should rank events and attach evidence rather than simply forward every signal.</figcaption>
+      </figure>
+
+      <h2 id="qveris">How QVeris Powers AI Investment Research</h2>
+      <p>
+        QVeris sits between an agent and external capabilities. It does not decide what to buy or sell. It helps the agent locate and call tools that support a research task. This positioning is important because investment teams may already have models, orchestration frameworks, databases, compliance systems, and user interfaces. They can use QVeris as one infrastructure component rather than adopting a complete research application.
+      </p>
+
+      <h3>Capability Routing</h3>
+      <p>
+        Capability routing matches a task with available tools. A request for a recent 8-K should route differently from a request for five years of price history or competitor news. Routing can consider task fit, provider metadata, cost, latency, and reliability instead of binding the agent permanently to one endpoint.
+      </p>
+
+      <h3>Tool Discovery</h3>
+      <p>
+        The agent can describe what it needs in natural language and receive relevant capability matches. It can then inspect the selected capability's inputs and outputs before execution. Discovery keeps the working tool set focused and helps developers avoid maintaining a large static function registry.
+      </p>
+
+      <h3>MCP Support</h3>
+      <p>
+        MCP provides a standard way for compatible clients to access tools and context. QVeris can expose capabilities through MCP while also supporting REST API, Python SDK, and CLI access. Teams can choose the integration surface that fits their runtime.
+      </p>
+
+      <h3>Unified Access</h3>
+      <p>
+        A unified layer reduces the number of provider-specific contracts in application code. The agent still needs validation and domain logic, but discovery, inspection, and execution can follow a consistent pattern across different capability categories.
+      </p>
+
+      <h3>Financial Integrations</h3>
+      <p>
+        Investment workflows may combine market data, company information, filings, financial news, macroeconomic context, document parsing, and search. QVeris is designed to make these capabilities discoverable to agents while preserving provider and execution metadata.
+      </p>
+
+      <figure class="diagram">
+        <img src="image/qveris-capability-routing-architecture.png" alt="QVeris capability routing architecture for investment research agents" loading="lazy" width="1920" height="840">
+        <figcaption>QVeris provides discovery, inspection, and execution between the research agent and provider-backed capabilities.</figcaption>
+      </figure>
+
+      <p>
+        A typical workflow begins with Discover. The agent searches for a capability such as retrieving a company's latest 10-K or monitoring financial news. It then uses Inspect to review required parameters, schema information, cost, and provider details. After validating the arguments, it uses Call to execute the selected capability. The application stores source links and execution metadata before passing the evidence to a reasoning model.
+      </p>
+      <p>
+        This pattern supports <strong>AI-powered investment research</strong> without turning the infrastructure layer into an investment adviser. The research team defines approved sources, validation rules, escalation policies, and human review requirements. QVeris supplies tool access and routing; the team's application owns research methodology and governance.
+      </p>
+
+      <h2 id="use-cases">Real-World Use Cases</h2>
+      <div class="use-grid">
+        <section class="card">
+          <h3>Equity Research</h3>
+          <p>Collect filings, earnings calls, price history, and company news; compare changes across periods; and generate a cited first-pass company brief for analyst review.</p>
+        </section>
+        <section class="card">
+          <h3>Hedge Funds</h3>
+          <p>Monitor defined universes for new 8-K filings, unusual price activity, guidance changes, or material news. Route high-priority events to analysts with supporting evidence.</p>
+        </section>
+        <section class="card">
+          <h3>Venture Capital</h3>
+          <p>Aggregate company, sector, funding, competitor, and market information into repeatable diligence workflows while maintaining links to the original sources.</p>
+        </section>
+        <section class="card">
+          <h3>Corporate Development</h3>
+          <p>Track strategic announcements, acquisitions, leadership changes, competitor disclosures, and market positioning across a target landscape.</p>
+        </section>
+        <section class="card">
+          <h3>Investment Banking</h3>
+          <p>Accelerate company screening, comparable-company research, filing review, and information gathering while keeping calculations and conclusions under professional oversight.</p>
+        </section>
+        <section class="card">
+          <h3>Family Offices</h3>
+          <p>Create monitored watchlists and structured research packets across public markets, sectors, and macro themes without treating generated summaries as investment advice.</p>
+        </section>
+      </div>
+
+      <p>
+        In each case, the most useful system behaves like an <strong>AI research assistant for investors</strong> rather than an autonomous portfolio manager. It retrieves evidence, performs bounded analysis, explains what changed, and identifies questions that deserve human attention. It should also state when data is incomplete or when a conclusion depends on assumptions.
+      </p>
+
+      <h2 id="limitations">Limitations and Governance</h2>
+      <p>
+        AI investment research has meaningful limitations. Models can hallucinate, misread tables, confuse reporting periods, or overstate weak evidence. Data providers may have delays, gaps, licensing restrictions, or inconsistent identifiers. News can contain duplication or unverified claims. Historical relationships may fail during novel market conditions.
+      </p>
+      <p>
+        Teams should require source citations, deterministic calculations, schema validation, access controls, and human review. They should test the agent on known cases, record tool execution metadata, monitor failure rates, and separate factual extraction from interpretive conclusions. Sensitive internal research should be protected according to organizational security and data retention policies.
+      </p>
+      <p>
+        An agent should never imply certainty that the evidence does not support. Confidence labels should reflect retrieval quality and analytical limits, not just model fluency. Research outputs should also include the date and time of the underlying data so users understand whether the analysis is current.
+      </p>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is an AI investment research agent?</summary><p>It is software that coordinates models, data sources, and tools to collect evidence, analyze companies, monitor events, and produce structured research outputs for human review.</p></details>
+        <details><summary>Can AI analyze SEC filings?</summary><p>Yes. AI can retrieve and compare 10-K, 10-Q, and 8-K filings, extract risks and metrics, and summarize changes. Reliable workflows preserve source links and require verification.</p></details>
+        <details><summary>Can AI summarize earnings calls?</summary><p>Yes. An agent can segment transcripts, identify guidance, summarize analyst questions, compare management language, and attach transcript evidence to its findings.</p></details>
+        <details><summary>How accurate are AI investment research agents?</summary><p>Accuracy depends on data quality, tool selection, validation, and oversight. Agents perform best when they use primary evidence, deterministic calculations, citations, and explicit uncertainty.</p></details>
+        <details><summary>Can AI monitor financial news?</summary><p>Yes. Agents can monitor company and industry news, rank events by relevance, connect news with market data, and send evidence-backed alerts to analysts.</p></details>
+        <details><summary>What data sources do investment research agents use?</summary><p>Typical sources include SEC filings, earnings transcripts, company reports, market prices, fundamentals, news, macroeconomic data, competitor information, and internal documents.</p></details>
+        <details><summary>What are the limitations of AI investment research?</summary><p>Limitations include stale or incomplete data, hallucinations, licensing constraints, weak citations, model bias, and difficulty interpreting genuinely novel events. Human review remains essential.</p></details>
+        <details><summary>How does QVeris support investment research workflows?</summary><p>QVeris provides capability routing and tool discovery. Agents can discover relevant capabilities, inspect schemas and provider metadata, and call tools through MCP, REST API, Python SDK, or CLI.</p></details>
+      </div>
+
+      <div class="cta">
+        <h2>Build the Infrastructure Behind Your Research Agent</h2>
+        <p>
+          Use QVeris to give an existing agent discoverable, provider-backed capabilities through a unified routing layer. Keep investment methodology, validation, compliance, and final decisions under your team's control.
+        </p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://qveris.ai/">Explore QVeris</a>
+          <a class="btn btn-secondary" href="https://qveris.ai/docs">Read the Docs</a>
+          <a class="btn btn-secondary" href="https://try.qveris.ai/platform/">Explore Platform</a>
+        </div>
+      </div>
+    </article>
+
+    <aside class="toc" aria-label="Table of contents">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#what-is">What is an investment research agent?</a></li>
+        <li><a href="#capabilities">Core capabilities</a></li>
+        <li><a href="#workflow">Research workflow</a></li>
+        <li><a href="#tools">Research tools compared</a></li>
+        <li><a href="#infrastructure">Why infrastructure matters</a></li>
+        <li><a href="#qveris">How QVeris helps</a></li>
+        <li><a href="#use-cases">Use cases</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <strong>Explore</strong>
+      <ul>
+        <li><a href="https://qveris.ai/search">Tool Finder</a></li>
+        <li><a href="https://qveris.ai/capabilities/explore">Capability Map</a></li>
+        <li><a href="https://qveris.ai/providers">Provider Hub</a></li>
+        <li><a href="https://qveris.ai/playground">Live Demo</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <strong>Use</strong>
+      <ul>
+        <li><a href="https://qveris.ai/qverisbot">QVerisBot</a></li>
+        <li><a href="https://qveris.ai/plugins">Agent Setup</a></li>
+        <li><a href="https://qveris.ai/cli">CLI</a></li>
+        <li><a href="https://qveris.ai/skills">Skill Hub</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <strong>Developers</strong>
+      <ul>
+        <li><a href="https://qveris.ai/docs/rest-api">API Reference</a></li>
+        <li><a href="https://qveris.ai/docs/mcp-server">MCP Server</a></li>
+        <li><a href="https://qveris.ai/docs/python-sdk">Python SDK</a></li>
+        <li><a href="https://qveris.ai/docs/cli">CLI Reference</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <strong>Company</strong>
+      <ul>
+        <li><a href="https://qveris.ai/help">Help Center</a></li>
+        <li><a href="https://qveris.ai/privacy">Privacy</a></li>
+        <li><a href="https://qveris.ai/ecosystem">Ecosystem</a></li>
+        <li><a href="https://qveris.ai/security">Security</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 QVeris AI, LLC.</span>
+    <span>Every capability, one call away.</span>
+  </div>
+</footer>
+</body>
+</html>
